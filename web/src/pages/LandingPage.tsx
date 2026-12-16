@@ -1,14 +1,9 @@
 import { Link } from "react-router";
-import {
-  MdDirectionsBike,
-  MdDirectionsRun,
-  MdHiking,
-  MdPool,
-  MdSportsTennis,
-} from "react-icons/md";
+import { MdDirectionsBike, MdDirectionsRun, MdPool } from "react-icons/md";
+import Footer from "@/components/Footer";
 import Logo from "@/components/Logo";
 import Polaroid from "@/components/Polaroid";
-import Footer from "@/components/Footer";
+import { RopeClimber, TennisPlayer } from "@/components/SportIcons";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -21,27 +16,27 @@ const photos = [
 ];
 
 const icons = [
-  { Icon: MdDirectionsRun, left: 50, top: 2 },
-  { Icon: MdHiking, left: 51, top: 22.5 },
-  { Icon: MdDirectionsBike, left: 51, top: 36 },
-  { Icon: MdPool, left: 51, top: 55.5 },
-  { Icon: MdSportsTennis, left: 51, top: 77 },
+  { Icon: MdDirectionsRun, left: 50, top: 1, rotate: 5 },
+  { Icon: RopeClimber, left: 56, top: 22.5, rotate: 0 },
+  { Icon: MdDirectionsBike, left: 50, top: 42.5, rotate: 11 },
+  { Icon: MdPool, left: 51, top: 61.5, rotate: -35 },
+  { Icon: TennisPlayer, left: 47.5, top: 77.2, rotate: 18 },
 ];
 
 const pins = [
   [138, 12],
   [502, 48],
-  [147, 210],
-  [499, 258],
+  [149, 222],
+  [499, 260],
   [138, 402],
 ];
 
 const stringPath = [
-  "M138 12 C185 30 230 -2 290 10 S430 30 502 48",
-  "C485 110 400 110 330 140 S200 160 147 210",
-  "C210 228 260 200 325 222 S440 230 499 258",
-  "C480 320 400 310 325 340 S190 360 138 402",
-  "C200 400 240 455 310 465 S400 540 461 525",
+  "M138 12 C185 16 215 4 259 4 S365 10 408 15 S485 28 502 48",
+  "C475 52 430 50 405 48 S372 68 372 100 S364 140 362 160 S345 208 310 212 S200 214 149 222",
+  "C155 238 185 243 215 244 S295 248 327 256 S400 246 440 250 S482 252 499 260",
+  "C500 280 470 284 438 288 S385 302 350 332 S300 355 285 378 S235 414 205 413 S155 408 138 402",
+  "C165 432 190 444 221 450 S275 456 300 464 S365 492 395 510 S430 526 452 526",
 ].join(" ");
 
 const pill = "h-11 w-full rounded-full text-base";
@@ -50,16 +45,15 @@ export default function LandingPage() {
   return (
     <>
       <div className="flex min-h-svh flex-col overflow-x-hidden lg:h-svh lg:min-h-[600px]">
-        <header className="grid shrink-0 items-center justify-items-center gap-4 px-6 pb-3 md:grid-cols-[1fr_auto_1fr] md:px-12">
-          <Link to="/" className="flex items-center gap-4 md:justify-self-start">
-            <Logo className="mt-3 size-12" />
-            <span className="rounded-b-3xl border border-t-0 bg-card px-8 pt-4 pb-3 text-2xl font-bold text-primary">
-              Atlas
-            </span>
+        <header className="grid shrink-0 items-center justify-items-center gap-4 px-6 py-3 md:grid-cols-[1fr_auto_1fr] md:px-12">
+          <Link to="/" className="flex items-center gap-3 md:justify-self-start">
+            <Logo className="size-12" />
+            <span className="text-2xl font-bold text-primary">Atlas</span>
           </Link>
-          <nav className="flex gap-6 text-sm font-medium text-primary md:gap-12 md:text-base">
+          <nav className="flex justify-center gap-4 text-sm font-medium whitespace-nowrap text-primary md:gap-6 md:text-base lg:gap-18">
             <Link to="/">Home</Link>
             <Link to="/about">About</Link>
+            <Link to="/explore">Explore</Link>
             <Link to="/download">Download Atlas</Link>
           </nav>
         </header>
@@ -77,11 +71,7 @@ export default function LandingPage() {
                   Welcome to <span className="text-primary">Atlas</span>!
                 </h1>
                 <p className="mt-3 text-lg font-medium">
-                  Ready to start your next adventure?
-                </p>
-                <p className="mt-3 text-sm text-foreground/80">
-                  Atlas keeps your runs, climbs, rides, swims and matches in one
-                  place, so you can see how far you've come.
+                  Atlas is an outdoor and fitness app that lets you track activities, share routes and connect with other adventurers.
                 </p>
               </div>
 
@@ -91,7 +81,7 @@ export default function LandingPage() {
                   className={cn(pill, "text-primary disabled:opacity-70")}
                   disabled
                 >
-                  Sign up with Google (soon)
+                  Sign up with Google (Coming soon)
                 </Button>
                 <Link
                   to="/signup"
@@ -130,11 +120,11 @@ export default function LandingPage() {
                   ))}
                 </svg>
 
-                {icons.map(({ Icon, left, top }) => (
+                {icons.map(({ Icon, left, top, rotate }) => (
                   <Icon
                     key={top}
-                    className="absolute h-auto w-[5%] -translate-x-1/2 -translate-y-full text-primary"
-                    style={{ left: `${left}%`, top: `${top}%` }}
+                    className="absolute h-auto w-[6%] -translate-x-1/2 -translate-y-full text-primary"
+                    style={{ left: `${left}%`, top: `${top}%`, transform: `rotate(${rotate}deg)` }}
                     aria-hidden="true"
                   />
                 ))}

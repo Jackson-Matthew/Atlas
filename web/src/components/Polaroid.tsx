@@ -10,7 +10,7 @@ type PolaroidProps = {
 export default function Polaroid({ image, label, left, top, width, rotate }: PolaroidProps) {
   return (
     <figure
-      className="absolute origin-top rounded-sm bg-white p-2 shadow-lg"
+      className="group absolute origin-top"
       style={{
         left: `${left}%`,
         top: `${top}%`,
@@ -18,7 +18,9 @@ export default function Polaroid({ image, label, left, top, width, rotate }: Pol
         transform: `rotate(${rotate}deg)`,
       }}
     >
-      <img src={image} alt={label} className="aspect-[4/3] w-full object-cover" />
+      <div className="origin-top rounded-sm bg-white p-2 shadow-lg motion-safe:group-hover:animate-sway">
+        <img src={image} alt={label} className="aspect-[4/3] w-full object-cover" />
+      </div>
     </figure>
   );
 }

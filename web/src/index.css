@@ -48,6 +48,17 @@
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
 }
+@theme {
+  --animate-sway: sway 1.2s ease-in-out;
+
+  @keyframes sway {
+    0%, 100% { rotate: 0deg; }
+    20% { rotate: 5deg; }
+    40% { rotate: -4deg; }
+    60% { rotate: 2deg; }
+    80% { rotate: -1deg; }
+  }
+}
 
 :root {
     --gold: #f2b91d;

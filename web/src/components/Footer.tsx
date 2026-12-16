@@ -6,11 +6,8 @@ const columns = [
   {
     title: "Activities",
     links: [
-      { label: "Running", to: "/activities/running" },
-      { label: "Climbing", to: "/activities/climbing" },
-      { label: "Cycling", to: "/activities/cycling" },
-      { label: "Swimming", to: "/activities/swimming" },
-      { label: "Tennis", to: "/activities/tennis" },
+      { label: "Browse Activities", to: "/activities/Browse Activities" },
+     
     ],
   },
   {
@@ -33,7 +30,6 @@ const columns = [
 ];
 
 const socials = [
-  { label: "X", href: "https://x.com", Icon: FaXTwitter },
   { label: "Instagram", href: "https://instagram.com", Icon: FaInstagram },
   { label: "YouTube", href: "https://youtube.com", Icon: FaYoutube },
 ];
