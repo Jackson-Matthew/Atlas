@@ -3,6 +3,8 @@ import express from "express";
 import cors from "cors";
 import pool from "./db.js";
 import authRoutes from "./routes/auth.js";
+import activityRoutes from "./routes/activities.js";
+import sportRoutes from "./routes/sports.js";
 import type { Request, Response, NextFunction } from "express";
 const app = express();
 
@@ -10,7 +12,8 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/api/auth", authRoutes);
-
+app.use("/api/activities", activityRoutes);
+app.use("/api/sports", sportRoutes);
 app.get("/api/health", (req, res) => {
   res.status(200).json({ status: "ok" });
 });

@@ -1,0 +1,182 @@
+import { Router } from "express";
+import pool from "../db.js";
+import { requireAuth } from "../middleware/requireAuth.js";
+
+const router = Router();
+
+router.use(requireAuth);
+
+const COLUMNS = `activity_id, sport_id, started_at, duration_seconds,
+  distance_m, elevation_gain_m, details, created_at, updated_at`;
+
+const UUID =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+const MAX_INTEGER = 2147483647;
+
+function isWholeNumber(value: unknown, min: number): value is number {
+  return (
+    typeof value === "number" &&
+    Number.isInteger(value) &&
+    value >= min &&
+    value <= MAX_INTEGER
+  );
+}
+
+function readActivity(body: any) {
+  const {
+    sport_id,
+    started_at,
+    duration_seconds,
+    distance_m = null,
+    elevation_gain_m = null,
+    details = {},
+  } = body ?? {};
+
+  if (typeof sport_id !== "string") {
+    return { error: "Sport is required" };
+  }
+
+  if (typeof started_at !== "string" || Number.isNaN(Date.parse(started_at))) {
+    return { error: "A valid start time is required" };
+  }
+
+  if (!isWholeNumber(duration_seconds, 1)) {
+    return { error: "Duration must be a whole number of seconds above 0" };
+  }
+
+  if (distance_m !== null && !isWholeNumber(distance_m, 0)) {
+    return { error: "Distance must be a whole number of metres" };
+  }
+
+  if (elevation_gain_m !== null && !isWholeNumber(elevation_gain_m, 0)) {
+    return { error: "Elevation must be a whole number of metres" };
+  }
+
+  if (
+    typeof details !== "object" ||
+    details === null ||
+    Array.isArray(details)
+  ) {
+    return { error: "Details must be an object" };
+  }
+
+  return {
+    values: [
+      sport_id,
+      new Date(started_at),
+      duration_seconds,
+      distance_m,
+      elevation_gain_m,
+      details,
+    ],
+  };
+}
+
+function isUnknownSport(err: unknown) {
+  const { code, constraint } = err as { code?: string; constraint?: string };
+  return code === "23503" && constraint === "activities_sport_id_fkey";
+}
+
+router.param("id", (req, res, next, id) => {
+  if (!UUID.test(id)) {
+    return res.status(404).json({ error: "Activity not found" });
+  }
+  next();
+});
+
+router.post("/", async (req, res) => {
+  const { values, error } = readActivity(req.body);
+  if (!values) return res.status(400).json({ error });
+
+  try {
+    const result = await pool.query(
+      `insert into activities
+         (sport_id, started_at, duration_seconds, distance_m,
+          elevation_gain_m, details, user_id)
+       values ($1, $2, $3, $4, $5, $6, $7)
+       returning ${COLUMNS}`,
+      [...values, res.locals.userId],
+    );
+    res.status(201).json(result.rows[0]);
+  } catch (err) {
+    if (isUnknownSport(err)) {
+      return res.status(400).json({ error: "Unknown sport" });
+    }
+    throw err;
+  }
+});
+
+router.get("/", async (req, res) => {
+  const limit = Math.min(Math.max(Number(req.query.limit) || 20, 1), 100);
+  const offset = Math.max(Number(req.query.offset) || 0, 0);
+
+  const result = await pool.query(
+    `select ${COLUMNS}
+     from activities
+     where user_id = $1
+     order by started_at desc, activity_id
+     limit $2 offset $3`,
+    [
+      res.locals.userId,
+      Math.floor(limit),
+      Math.min(Math.floor(offset), MAX_INTEGER),
+    ],
+  );
+  res.json(result.rows);
+});
+
+router.get("/:id", async (req, res) => {
+  const result = await pool.query(
+    `select ${COLUMNS}
+     from activities
+     where activity_id = $1 and user_id = $2`,
+    [req.params.id, res.locals.userId],
+  );
+  const activity = result.rows[0];
+
+  if (!activity) return res.status(404).json({ error: "Activity not found" });
+  res.json(activity);
+});
+
+router.put("/:id", async (req, res) => {
+  const { values, error } = readActivity(req.body);
+  if (!values) return res.status(400).json({ error });
+
+  try {
+    const result = await pool.query(
+      `update activities
+       set sport_id = $1, started_at = $2, duration_seconds = $3,
+           distance_m = $4, elevation_gain_m = $5, details = $6,
+           updated_at = now()
+       where activity_id = $7 and user_id = $8
+       returning ${COLUMNS}`,
+      [...values, req.params.id, res.locals.userId],
+    );
+    const activity = result.rows[0];
+
+    if (!activity) return res.status(404).json({ error: "Activity not found" });
+    res.json(activity);
+  } catch (err) {
+    if (isUnknownSport(err)) {
+      return res.status(400).json({ error: "Unknown sport" });
+    }
+    throw err;
+  }
+});
+
+router.delete("/:id", async (req, res) => {
+  const result = await pool.query(
+    `delete from activities
+     where activity_id = $1 and user_id = $2
+     returning activity_id`,
+    [req.params.id, res.locals.userId],
+  );
+
+  if (!result.rows[0]) {
+    return res.status(404).json({ error: "Activity not found" });
+  }
+  res.status(204).end();
+});
+
+export default router;
