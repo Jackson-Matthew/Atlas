@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { FaInstagram, FaStrava, FaXTwitter, FaYoutube } from "react-icons/fa6";
+import { FaInstagram, FaYoutube } from "react-icons/fa6";
 import Logo from "@/components/Logo";
 
 const columns = [
