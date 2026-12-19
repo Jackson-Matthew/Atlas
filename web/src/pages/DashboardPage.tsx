@@ -42,7 +42,9 @@ export default function DashboardPage() {
             <DashboardCard title="My stats" to="/stats" color="gold" from="bottom-left" className="lg:row-span-2">
   <WeekStats />
 </DashboardCard>
-            <DashboardCard title="Log an activity" to="/log-activity" color="green" from="right" />
+            <DashboardCard title="Log an activity" to="/log-activity" color="green" from="right">
+  <p className="mt-auto text-sm text-muted-foreground">Add something you've done.</p>
+</DashboardCard>
             <DashboardCard title="Upload an activity" to="/upload-activity" color="gold" from="bottom-right" />
             <DashboardCard title="Recent routes" to="/routes" color="gold" from="right" className="sm:col-span-2 lg:col-span-3" />
           </div>

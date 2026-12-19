@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Outlet, useNavigate } from "react-router";
+import { Outlet, useLocation, useNavigate } from "react-router";
+import { cn } from "@/lib/utils";
 import { api, ApiError, type User } from "@/lib/api";
 import DashboardNav from "@/components/DashboardNav";
 import Footer from "@/components/Footer";
@@ -8,6 +9,7 @@ const pageBackground = "#f1f0ec";
 
 export default function AppLayout() {
   const navigate = useNavigate();
+  const canScroll = useLocation().pathname === "/log-activity";
   const [user, setUser] = useState<User | null>(null);
   const [error, setError] = useState("");
 
@@ -30,7 +32,12 @@ export default function AppLayout() {
 
       {user ? (
   <>
-    <div className="flex min-h-svh flex-col px-6 py-5 md:px-12 lg:h-svh lg:min-h-[700px]">
+    <div
+  className={cn(
+    "flex min-h-svh flex-col px-6 py-5 md:px-12",
+    !canScroll && "lg:h-svh lg:min-h-[700px]",
+  )}
+>
       <DashboardNav user={user} />
 
       <main className="min-h-0 flex-1">

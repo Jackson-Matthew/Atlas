@@ -5,6 +5,8 @@ import LandingPage from "./pages/LandingPage";
 import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage";
 import ComingSoonPage from "./pages/ComingSoonPage";
+import LogActivityPage from "./pages/LogActivityPage";
+
 
 const comingSoon = [
   { path: "/activities", title: "Activities" },
@@ -12,7 +14,6 @@ const comingSoon = [
   { path: "/community", title: "Atlas community" },
   { path: "/profile", title: "My Profile" },
   { path: "/explore", title: "Explore nearby" },
-  { path: "/log-activity", title: "Log an activity" },
   { path: "/upload-activity", title: "Upload an activity" },
   { path: "/routes", title: "Recent routes" },
 ];
@@ -25,12 +26,12 @@ function App() {
       <Route path="/signup" element={<SignupPage />} />
 
       <Route element={<AppLayout />}>
-        <Route path="/dashboard/:activityId?" element={<DashboardPage />} />
+      <Route path="/dashboard/:activityId?" element={<DashboardPage />} />
         {comingSoon.map(({ path, title }) => (
-          <Route key={path} path={path} element={<ComingSoonPage title={title} />} />
+      <Route key={path} path={path} element={<ComingSoonPage title={title} />} />
         ))}
       </Route>
-
+      <Route path="/log-activity" element={<LogActivityPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
