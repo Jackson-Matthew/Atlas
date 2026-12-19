@@ -5,6 +5,7 @@ import ActivityList from "@/components/ActivityList";
 import DashboardCard from "@/components/DashboardCard";
 import type { Activity, Sport } from "@/lib/activities";
 import { api, type User } from "@/lib/api";
+import WeekStats from "@/components/WeekStats";
 
 export default function DashboardPage() {
   const user = useOutletContext<User>();
@@ -36,9 +37,11 @@ export default function DashboardPage() {
         {activityId ? (
           <ActivityBreakdown key={activityId} activityId={activityId} sports={sports} />
         ) : (
-          <div className="grid min-h-0 gap-5 sm:grid-cols-2 lg:grid-cols-[3fr_3fr_2.3fr] lg:grid-rows-[1fr_1fr_1.3fr]">
+         <div className="grid min-h-0 gap-5 sm:grid-cols-2 lg:grid-cols-[minmax(0,3fr)_minmax(0,3fr)_minmax(0,2.3fr)] lg:grid-rows-[1fr_1fr_1.3fr]">
             <DashboardCard title="Explore nearby" to="/explore" color="green" from="bottom" className="lg:row-span-2" />
-            <DashboardCard title="My stats" to="/stats" color="gold" from="bottom-left" className="lg:row-span-2" />
+            <DashboardCard title="My stats" to="/stats" color="gold" from="bottom-left" className="lg:row-span-2">
+  <WeekStats />
+</DashboardCard>
             <DashboardCard title="Log an activity" to="/log-activity" color="green" from="right" />
             <DashboardCard title="Upload an activity" to="/upload-activity" color="gold" from="bottom-right" />
             <DashboardCard title="Recent routes" to="/routes" color="gold" from="right" className="sm:col-span-2 lg:col-span-3" />

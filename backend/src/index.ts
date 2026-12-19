@@ -6,11 +6,12 @@ import authRoutes from "./routes/auth.js";
 import activityRoutes from "./routes/activities.js";
 import sportRoutes from "./routes/sports.js";
 import type { Request, Response, NextFunction } from "express";
+import statsRoutes from "./routes/stats.js";
 const app = express();
 
 app.use(cors());
 app.use(express.json());
-
+app.use("/api/stats", statsRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/activities", activityRoutes);
 app.use("/api/sports", sportRoutes);
