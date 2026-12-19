@@ -10,6 +10,7 @@ export type ClimbRoute = {
 
 export type Activity = {
   activity_id: string;
+  name: string | null;
   sport_id: string;
   started_at: string;
   duration_seconds: number;
@@ -35,11 +36,23 @@ export function getSportName(sports: Sport[], sportId: string) {
   return sports.find((sport) => sport.sport_id === sportId)?.name ?? sportId;
 }
 
-export function formatDate(date: string) {
-  return new Date(date).toLocaleDateString(undefined, {
+// The name the user gave it, or the sport if it has no name
+export function getTitle(activity: Activity, sports: Sport[]) {
+  return activity.name || getSportName(sports, activity.sport_id);
+}
+
+// For example "Wed, Dec 16, 7:30 AM", with the year if it wasn't this year
+export function formatDate(value: string) {
+  const date = new Date(value);
+  const thisYear = date.getFullYear() === new Date().getFullYear();
+
+  return date.toLocaleString(undefined, {
     weekday: "short",
     day: "numeric",
     month: "short",
+    year: thisYear ? undefined : "numeric",
+    hour: "numeric",
+    minute: "2-digit",
   });
 }
 

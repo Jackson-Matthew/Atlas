@@ -9,7 +9,8 @@ const pageBackground = "#f1f0ec";
 
 export default function AppLayout() {
   const navigate = useNavigate();
-  const canScroll = useLocation().pathname === "/log-activity";
+  const { pathname } = useLocation();
+const canScroll = pathname === "/log-activity" || pathname.endsWith("/edit");
   const [user, setUser] = useState<User | null>(null);
   const [error, setError] = useState("");
 

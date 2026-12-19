@@ -6,13 +6,14 @@ const router = Router();
 
 router.use(requireAuth);
 
-const COLUMNS = `activity_id, sport_id, started_at, duration_seconds,
+const COLUMNS = `activity_id, name, sport_id, started_at, duration_seconds,
   distance_m, elevation_gain_m, details, created_at, updated_at`;
 
 const UUID =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const MAX_INTEGER = 2147483647;
+const MAX_NAME_LENGTH = 100;
 
 function isWholeNumber(value: unknown, min: number): value is number {
   return (
@@ -25,6 +26,7 @@ function isWholeNumber(value: unknown, min: number): value is number {
 
 function readActivity(body: any) {
   const {
+    name = null,
     sport_id,
     started_at,
     duration_seconds,
@@ -32,6 +34,15 @@ function readActivity(body: any) {
     elevation_gain_m = null,
     details = {},
   } = body ?? {};
+
+  if (name !== null && typeof name !== "string") {
+    return { error: "Name must be text" };
+  }
+
+  const tidyName = name?.trim() || null;
+  if (tidyName && tidyName.length > MAX_NAME_LENGTH) {
+    return { error: `Name can't be longer than ${MAX_NAME_LENGTH} characters` };
+  }
 
   if (typeof sport_id !== "string") {
     return { error: "Sport is required" };
@@ -69,6 +80,7 @@ function readActivity(body: any) {
       distance_m,
       elevation_gain_m,
       details,
+      tidyName,
     ],
   };
 }
@@ -93,8 +105,8 @@ router.post("/", async (req, res) => {
     const result = await pool.query(
       `insert into activities
          (sport_id, started_at, duration_seconds, distance_m,
-          elevation_gain_m, details, user_id)
-       values ($1, $2, $3, $4, $5, $6, $7)
+          elevation_gain_m, details, name, user_id)
+       values ($1, $2, $3, $4, $5, $6, $7, $8)
        returning ${COLUMNS}`,
       [...values, res.locals.userId],
     );
@@ -110,17 +122,20 @@ router.post("/", async (req, res) => {
 router.get("/", async (req, res) => {
   const limit = Math.min(Math.max(Number(req.query.limit) || 20, 1), 100);
   const offset = Math.max(Number(req.query.offset) || 0, 0);
+  const sport = typeof req.query.sport === "string" ? req.query.sport : null;
 
   const result = await pool.query(
     `select ${COLUMNS}
      from activities
      where user_id = $1
+       and ($4::text is null or sport_id = $4)
      order by started_at desc, activity_id
      limit $2 offset $3`,
     [
       res.locals.userId,
       Math.floor(limit),
       Math.min(Math.floor(offset), MAX_INTEGER),
+      sport,
     ],
   );
   res.json(result.rows);
@@ -148,8 +163,8 @@ router.put("/:id", async (req, res) => {
       `update activities
        set sport_id = $1, started_at = $2, duration_seconds = $3,
            distance_m = $4, elevation_gain_m = $5, details = $6,
-           updated_at = now()
-       where activity_id = $7 and user_id = $8
+           name = $7, updated_at = now()
+       where activity_id = $8 and user_id = $9
        returning ${COLUMNS}`,
       [...values, req.params.id, res.locals.userId],
     );

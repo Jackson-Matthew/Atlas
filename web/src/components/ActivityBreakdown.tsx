@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router";
+import ActivityActions from "@/components/ActivityActions";
 import DashboardCard from "@/components/DashboardCard";
 import {
   formatDate,
   getClimbRoutes,
   getSportName,
   getStats,
+  getTitle,
   type Activity,
   type Sport,
 } from "@/lib/activities";
@@ -15,11 +17,15 @@ import { api } from "@/lib/api";
 type ActivityBreakdownProps = {
   activityId: string;
   sports: Sport[];
+  backTo: string;
+  onDeleted: (activityId: string) => void;
 };
 
 export default function ActivityBreakdown({
   activityId,
   sports,
+  backTo,
+  onDeleted,
 }: ActivityBreakdownProps) {
   const [activity, setActivity] = useState<Activity | null>(null);
   const [error, setError] = useState("");
@@ -37,14 +43,14 @@ export default function ActivityBreakdown({
 
   return (
     <DashboardCard
-      title={activity ? getSportName(sports, activity.sport_id) : "Activity"}
+      title={activity ? getTitle(activity, sports) : "Activity"}
     >
       <Link
-        to="/dashboard"
+        to={backTo}
         className="order-first mb-5 flex w-fit items-center gap-2 text-sm font-medium text-primary hover:underline"
       >
         <ArrowLeft className="size-4" />
-        Back to dashboard
+        {backTo === "/activities" ? "Back to activities" : "Back to dashboard"}
       </Link>
 
       {!activity && (
@@ -54,8 +60,15 @@ export default function ActivityBreakdown({
       {activity && (
         <div className="flex-1 lg:min-h-0 lg:overflow-y-auto [scrollbar-width:thin]">
           <p className="text-muted-foreground">
+            {activity.name && `${getSportName(sports, activity.sport_id)} · `}
             {formatDate(activity.started_at)}
           </p>
+
+          <ActivityActions
+            activityId={activityId}
+            backTo={backTo}
+            onDeleted={onDeleted}
+          />
 
           <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3">
             {getStats(activity).map((stat) => (

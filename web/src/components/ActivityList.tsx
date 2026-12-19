@@ -3,6 +3,7 @@ import {
   formatDate,
   getMainNumber,
   getSportName,
+  getTitle,
   type Activity,
   type Sport,
 } from "@/lib/activities";
@@ -13,6 +14,7 @@ type ActivityListProps = {
   sports: Sport[];
   selectedId?: string;
   message: string;
+  basePath?: string;
 };
 
 export default function ActivityList({
@@ -20,6 +22,7 @@ export default function ActivityList({
   sports,
   selectedId,
   message,
+  basePath = "/dashboard",
 }: ActivityListProps) {
   if (message) {
     return (
@@ -35,18 +38,19 @@ export default function ActivityList({
         return (
           <li key={activity.activity_id}>
             <Link
-              to={`/dashboard/${activity.activity_id}`}
+              to={`${basePath}/${activity.activity_id}`}
               aria-current={selected ? "true" : undefined}
               className={cn(
                 "flex items-center justify-between gap-4 rounded-2xl px-3 py-3.5 transition-colors hover:bg-foreground/5",
                 selected && "bg-primary text-primary-foreground hover:bg-primary",
               )}
             >
-              <span>
-                <span className="block font-medium">
-                  {getSportName(sports, activity.sport_id)}
+              <span className="min-w-0">
+                <span className="block truncate font-medium">
+                  {getTitle(activity, sports)}
                 </span>
                 <span className="block text-sm opacity-60">
+                  {activity.name && `${getSportName(sports, activity.sport_id)} · `}
                   {formatDate(activity.started_at)}
                 </span>
               </span>

@@ -1,15 +1,14 @@
 import { Navigate, Route, Routes } from "react-router";
 import AppLayout from "./components/AppLayout";
+import ActivitiesPage from "./pages/ActivitiesPage";
+import ComingSoonPage from "./pages/ComingSoonPage";
 import DashboardPage from "./pages/DashboardPage";
 import LandingPage from "./pages/LandingPage";
+import LogActivityPage from "./pages/LogActivityPage";
 import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage";
-import ComingSoonPage from "./pages/ComingSoonPage";
-import LogActivityPage from "./pages/LogActivityPage";
-
 
 const comingSoon = [
-  { path: "/activities", title: "Activities" },
   { path: "/stats", title: "Stats" },
   { path: "/community", title: "Atlas community" },
   { path: "/profile", title: "My Profile" },
@@ -26,12 +25,15 @@ function App() {
       <Route path="/signup" element={<SignupPage />} />
 
       <Route element={<AppLayout />}>
-      <Route path="/dashboard/:activityId?" element={<DashboardPage />} />
+        <Route path="/dashboard/:activityId?" element={<DashboardPage />} />
+        <Route path="/activities/:activityId?" element={<ActivitiesPage />} />
+        <Route path="/activities/:activityId/edit" element={<LogActivityPage />} />
+        <Route path="/log-activity" element={<LogActivityPage />} />
         {comingSoon.map(({ path, title }) => (
-      <Route key={path} path={path} element={<ComingSoonPage title={title} />} />
+          <Route key={path} path={path} element={<ComingSoonPage title={title} />} />
         ))}
       </Route>
-      <Route path="/log-activity" element={<LogActivityPage />} />
+
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

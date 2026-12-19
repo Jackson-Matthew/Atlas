@@ -49,7 +49,7 @@ export default function DashboardCard({
       }}
     >
      <div className="flex items-start justify-between gap-3">
-  <h2 className="text-xl font-medium">{title}</h2>
+ <h2 className="min-w-0 text-xl font-medium wrap-anywhere">{title}</h2>
   {to && (
     <Link
       to={to}
