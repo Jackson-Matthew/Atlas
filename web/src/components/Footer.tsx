@@ -6,8 +6,7 @@ const columns = [
   {
     title: "Activities",
     links: [
-      { label: "Browse Activities", to: "/activities/Browse Activities" },
-     
+      { label: "Browse Activities", to: "/activities" },
     ],
   },
   {
@@ -22,9 +21,9 @@ const columns = [
   {
     title: "Support",
     links: [
-      { label: "Contact", to: "/contact" },
-      { label: "Privacy", to: "/privacy" },
-      { label: "Terms", to: "/terms" },
+      { label: "Contact Us", to: "/contact" },
+      { label: "Privacy Policy", to: "/privacy" },
+      { label: "Terms and Conditions", to: "/terms" },
     ],
   },
 ];

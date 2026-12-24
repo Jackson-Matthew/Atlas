@@ -7,6 +7,9 @@ import LandingPage from "./pages/LandingPage";
 import LogActivityPage from "./pages/LogActivityPage";
 import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage";
+import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
+import AboutPage from "./pages/AboutPage";
+import TermsAndConditionsPage from "./pages/TermsAndConditionsPage";
 
 const comingSoon = [
   { path: "/stats", title: "Stats" },
@@ -33,9 +36,12 @@ function App() {
           <Route key={path} path={path} element={<ComingSoonPage title={title} />} />
         ))}
       </Route>
-
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="/privacy" element={<PrivacyPolicyPage />} />
+      <Route path="/terms" element={<TermsAndConditionsPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+
   );
 }
 
