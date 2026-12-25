@@ -10,8 +10,8 @@ export function PageHeader() {
       </Link>
       <nav className="flex justify-center gap-4 text-sm font-medium whitespace-nowrap text-primary md:gap-6 md:text-base lg:gap-18">
         <Link to="/" className="hover:underline">Home</Link>
-        <Link to="/about" className="hover:underline">About</Link>
-        <Link to="/explore" className="hover:underline">Explore</Link>
+        <Link to="/explore" className="hover:underline">Explore Atlas</Link>
+        <Link to="/subscriptions" className="hover:underline">Subscription</Link>
         <Link to="/download" className="hover:underline">Download Atlas</Link>
       </nav>
     </header>

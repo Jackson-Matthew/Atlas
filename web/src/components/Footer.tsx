@@ -4,16 +4,16 @@ import Logo from "@/components/Logo";
 
 const columns = [
   {
-    title: "Activities",
+    title: "About",
     links: [
-      { label: "Browse Activities", to: "/activities" },
+      { label: "Explore Atlas", to: "/explore" },
+      { label: "Subscription", to: "/subscriptions" },
+      { label: "Download Atlas", to: "/download" },
     ],
   },
   {
     title: "Atlas",
     links: [
-      { label: "About", to: "/about" },
-      { label: "Download", to: "/download" },
       { label: "Sign up", to: "/signup" },
       { label: "Log in", to: "/login" },
     ],
