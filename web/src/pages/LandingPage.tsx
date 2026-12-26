@@ -7,6 +7,7 @@ import Polaroid from "@/components/Polaroid";
 import { RopeClimber, TennisPlayer } from "@/components/SportIcons";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import BackgroundVideos from "@/components/BackgroundVideos";
 
 const photos = [
   { image: "/images/run.jpg", label: "Run", left: 1, top: 2, width: 41, rotate: -6 },
@@ -50,9 +51,8 @@ export default function LandingPage() {
 
         <main className="grid min-h-0 flex-1 lg:grid-cols-2">
           <section className="relative flex min-h-[620px] items-center justify-center p-6 lg:min-h-0">
-            <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black_80%,transparent)] lg:right-[-30%] lg:[mask-image:linear-gradient(to_right,black_60%,transparent)]">
-              <img src="/images/hero.jpg" alt="" className="h-full w-full object-cover" />
-              <div className="absolute inset-0 bg-black/25" />
+            <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black_80%,transparent)] lg:right-[-30%] lg:[mask-image:linear-gradient(to_right,black_90%,transparent)]">
+              <BackgroundVideos videos={["/videos/landing-1.mp4", "/videos/landing-2.mp4", "/videos/landing-3.mp4"]} />
             </div>
 
             <div className="relative flex w-full max-w-md flex-col justify-center gap-10 rounded-3xl border border-white/60 bg-white/70 px-8 py-12 text-center text-foreground shadow-2xl backdrop-blur-md lg:min-h-[68%]">

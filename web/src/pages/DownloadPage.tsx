@@ -13,6 +13,7 @@ const FADE_SECONDS = 1.5;
 
 export default function DownloadPage() {
   const [index, setIndex] = useState(0);
+  const [ready, setReady] = useState(false);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
   useEffect(() => {
@@ -39,7 +40,6 @@ export default function DownloadPage() {
                 videoRefs.current[i] = el;
               }}
               src={src}
-              poster={i === 0 ? "/images/hero.jpg" : undefined}
               muted
               playsInline
               preload="auto"
@@ -48,9 +48,10 @@ export default function DownloadPage() {
                 if (duration - currentTime <= FADE_SECONDS) showNext(i);
               }}
               onEnded={() => showNext(i)}
+              onPlaying={() => setReady(true)}
               className={`absolute inset-0 -z-20 h-full w-full object-cover transition-opacity duration-[1500ms] ease-in-out ${
-                i === index ? "opacity-100" : "opacity-0"
-              }`}
+  ready && i === index ? "opacity-100" : "opacity-0"
+}`}
             />
           ))}
           <div className="absolute inset-0 -z-10 bg-black/55" />
