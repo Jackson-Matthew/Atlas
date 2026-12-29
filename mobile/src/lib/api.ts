@@ -1,4 +1,5 @@
 import Constants from "expo-constants";
+import { getToken } from "./auth";
 
 const computer = Constants.expoConfig?.hostUri?.split(":")[0] ?? "localhost";
 
@@ -14,9 +15,15 @@ export class ApiError extends Error {
 }
 
 export async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
+  const token = await getToken();
+
   const res = await fetch(`${API_URL}${path}`, {
     ...options,
-    headers: { "Content-Type": "application/json", ...options.headers },
+    headers: {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...options.headers,
+    },
   });
 
   const data = await res.json().catch(() => ({}));
