@@ -1,4 +1,4 @@
-import { NativeTabs } from "expo-router/unstable-native-tabs";
+import { NativeTabs } from "expo-router/native-tabs";
 import { colors } from "@/constants/colors";
 import { Platform } from "react-native";
 
@@ -18,6 +18,7 @@ export default function TabLayout() {
         backgroundColor={Platform.OS === "android" ? colors.background : undefined}
         indicatorColor="#dce5dd"
         rippleColor="#dce5dd"
+        
 >
       {tabs.map((tab) => (
         <NativeTabs.Trigger key={tab.name} name={tab.name}>
