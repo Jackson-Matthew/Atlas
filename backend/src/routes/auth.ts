@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import pool from "../db.js";
 import { requireAuth } from "../middleware/requireAuth.js";
+import rateLimit from "express-rate-limit";
 
 if (!process.env.JWT_SECRET) {
   throw new Error("JWT_SECRET is not set. Check your backend/.env file.");
@@ -11,7 +12,15 @@ const JWT_SECRET: string = process.env.JWT_SECRET;
 
 const router = Router();
 
-router.post("/signup", async (req, res) => {
+const limit = (max: number) =>
+  rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    limit: max,
+    skipSuccessfulRequests: true, // only failed attempts count
+    message: { error: "Too many attempts. Try again in 15 minutes." },
+  });
+
+router.post("/signup", limit(5), async (req, res) => {
   const { username, email, password } = req.body ?? {};
 
   if (
@@ -69,7 +78,7 @@ router.post("/signup", async (req, res) => {
   }
 });
 
-router.post("/login", async (req, res) => {
+router.post("/login", limit(10), async (req, res) => {
   const { email, password } = req.body ?? {};
 
   if (typeof email !== "string" || typeof password !== "string") {
