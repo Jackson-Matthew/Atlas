@@ -19,7 +19,7 @@ function Screens() {
       }}
     >
       <Stack.Protected guard={loggedIn}>
-        <Stack.Screen name="index" />
+       <Stack.Screen name="(tabs)" />
       </Stack.Protected>
       <Stack.Protected guard={!loggedIn}>
         <Stack.Screen name="welcome" />
