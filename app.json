@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "0ffc5071-5797-4611-aaf6-dea46b77add2"
+      }
+    },
+    "android": {
+      "package": "com.jusmatt.atlas"
+    }
+  }
+}
