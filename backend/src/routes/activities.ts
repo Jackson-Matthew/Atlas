@@ -90,6 +90,12 @@ function isUnknownSport(err: unknown) {
   return code === "23503" && constraint === "activities_sport_id_fkey";
 }
 
+// A token can outlive a deleted account
+function isDeletedUser(err: unknown) {
+  const { code, constraint } = err as { code?: string; constraint?: string };
+  return code === "23503" && constraint === "activities_user_id_fkey";
+}
+
 router.param("id", (req, res, next, id) => {
   if (!UUID.test(id)) {
     return res.status(404).json({ error: "Activity not found" });
@@ -114,6 +120,9 @@ router.post("/", async (req, res) => {
   } catch (err) {
     if (isUnknownSport(err)) {
       return res.status(400).json({ error: "Unknown sport" });
+    }
+    if (isDeletedUser(err)) {
+      return res.status(401).json({ error: "Not logged in" });
     }
     throw err;
   }
@@ -154,6 +163,7 @@ router.get("/:id", async (req, res) => {
   res.json(activity);
 });
 
+// GPS-recorded activities (those with a route) keep their stats
 router.put("/:id", async (req, res) => {
   const { values, error } = readActivity(req.body);
   if (!values) return res.status(400).json({ error });
@@ -161,8 +171,12 @@ router.put("/:id", async (req, res) => {
   try {
     const result = await pool.query(
       `update activities
-       set sport_id = $1, started_at = $2, duration_seconds = $3,
-           distance_m = $4, elevation_gain_m = $5, details = $6,
+       set sport_id = case when details ? 'route' then sport_id else $1 end,
+           started_at = case when details ? 'route' then started_at else $2 end,
+           duration_seconds = case when details ? 'route' then duration_seconds else $3 end,
+           distance_m = case when details ? 'route' then distance_m else $4 end,
+           elevation_gain_m = case when details ? 'route' then elevation_gain_m else $5 end,
+           details = case when details ? 'route' then details else $6 end,
            name = $7, updated_at = now()
        where activity_id = $8 and user_id = $9
        returning ${COLUMNS}`,
@@ -178,6 +192,28 @@ router.put("/:id", async (req, res) => {
     }
     throw err;
   }
+});
+
+// Rename only
+router.patch("/:id", async (req, res) => {
+  const { name } = req.body ?? {};
+  if (typeof name !== "string" || name.trim().length > MAX_NAME_LENGTH) {
+    return res
+      .status(400)
+      .json({ error: `Name must be text, up to ${MAX_NAME_LENGTH} characters` });
+  }
+
+  const result = await pool.query(
+    `update activities
+     set name = $1, updated_at = now()
+     where activity_id = $2 and user_id = $3
+     returning ${COLUMNS}`,
+    [name.trim() || null, req.params.id, res.locals.userId],
+  );
+  const activity = result.rows[0];
+
+  if (!activity) return res.status(404).json({ error: "Activity not found" });
+  res.json(activity);
 });
 
 router.delete("/:id", async (req, res) => {

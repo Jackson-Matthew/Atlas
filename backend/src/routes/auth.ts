@@ -1,9 +1,9 @@
 import { Router } from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import rateLimit from "express-rate-limit";
 import pool from "../db.js";
 import { requireAuth } from "../middleware/requireAuth.js";
-import rateLimit from "express-rate-limit";
 
 if (!process.env.JWT_SECRET) {
   throw new Error("JWT_SECRET is not set. Check your backend/.env file.");
@@ -143,6 +143,28 @@ router.get("/me", requireAuth, async (req, res) => {
     console.error(err);
     res.status(500).json({ error: "Something went wrong" });
   }
+});
+
+// Deletes the account. Activities go too (on delete cascade)
+router.delete("/me", requireAuth, limit(10), async (req, res) => {
+  const { password } = req.body ?? {};
+
+  const result = await pool.query(
+    "select password_hash from users where user_id = $1",
+    [res.locals.userId],
+  );
+  const user = result.rows[0];
+
+  if (
+    typeof password !== "string" ||
+    !user ||
+    !(await bcrypt.compare(password, user.password_hash))
+  ) {
+    return res.status(403).json({ error: "Incorrect password" });
+  }
+
+  await pool.query("delete from users where user_id = $1", [res.locals.userId]);
+  res.status(204).end();
 });
 
 export default router;

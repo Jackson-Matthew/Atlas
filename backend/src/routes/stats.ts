@@ -26,6 +26,7 @@ router.get("/week", async (req, res) => {
     `select extract(isodow from started_at at time zone $2)::int as weekday,
             sport_id,
             sum(duration_seconds)::int as seconds,
+            coalesce(sum(distance_m), 0)::int as distance_m,
             count(*)::int as sessions
      from activities
      where user_id = $1
