@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Footer from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
+import Wordmark from "@/components/WordMark";
 
 const videos = [
   "/videos/video-1.mp4",
@@ -58,7 +59,7 @@ export default function DownloadPage() {
 
           <div className="mx-auto max-w-3xl space-y-8">
             <h1 className="text-4xl font-bold tracking-tight text-balance sm:text-6xl">
-              Ready to Adventure? Take <span className="text-primary">Atlas</span> with you.
+              Ready to Adventure? Take <Wordmark className="h-[0.8em]" /> with you.
             </h1>
             <p className="mx-auto max-w-2xl text-lg leading-relaxed text-white/90">
               Track sessions, share your routes and connect with other adventurers.

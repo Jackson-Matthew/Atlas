@@ -3,35 +3,54 @@
   "tasks": [
     {
       "label": "Start Atlas",
-      "dependsOn": ["Backend", "Web", "Mobile"],
-      "group": { "kind": "build", "isDefault": true },
-      "problemMatcher": []
-    },
-    {
-      "label": "Backend",
-      "type": "shell",
-      "command": "npm run dev",
-      "options": { "cwd": "${workspaceFolder}/backend" },
-      "isBackground": true,
-      "presentation": { "panel": "dedicated" },
+      "dependsOn": [
+        "Web",
+        "Mobile Android",
+        "Mobile iOS"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
       "problemMatcher": []
     },
     {
       "label": "Web",
       "type": "shell",
       "command": "npm run dev",
-      "options": { "cwd": "${workspaceFolder}/web" },
+      "options": {
+        "cwd": "${workspaceFolder}/web"
+      },
       "isBackground": true,
-      "presentation": { "panel": "dedicated" },
+      "presentation": {
+        "panel": "dedicated"
+      },
       "problemMatcher": []
     },
     {
-      "label": "Mobile",
+      "label": "Mobile Android",
       "type": "shell",
-      "command": "npm start",
-      "options": { "cwd": "${workspaceFolder}/mobile" },
+      "command": "npx expo start --dev-client --port 8081",
+      "options": {
+        "cwd": "${workspaceFolder}/mobile"
+      },
       "isBackground": true,
-      "presentation": { "panel": "dedicated" },
+      "presentation": {
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Mobile iOS",
+      "type": "shell",
+      "command": "npx expo start --go --port 8082",
+      "options": {
+        "cwd": "${workspaceFolder}/mobile"
+      },
+      "isBackground": true,
+      "presentation": {
+        "panel": "dedicated"
+      },
       "problemMatcher": []
     }
   ]

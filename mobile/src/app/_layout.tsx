@@ -19,13 +19,11 @@ function Screens() {
       }}
     >
       <Stack.Protected guard={loggedIn}>
-       <Stack.Screen name="(tabs)" />
-      </Stack.Protected>
-      <Stack.Protected guard={!loggedIn}>
-        <Stack.Screen name="welcome" />
-        <Stack.Screen name="login" />
-        <Stack.Screen name="signup" />
-      </Stack.Protected>
+  <Stack.Screen name="(tabs)" />
+  <Stack.Screen name="settings" options={{ headerShown: true, title: "Settings" }} />
+  <Stack.Screen name="activities" options={{ headerShown: true, title: "My activity" }} />
+  <Stack.Screen name="activity/[id]" options={{ headerShown: true, title: "Activity" }} />
+</Stack.Protected>
     </Stack>
   );
 }

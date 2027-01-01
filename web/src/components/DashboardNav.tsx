@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate } from "react-router";
 import Logo from "@/components/Logo";
 import type { User } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import Wordmark from "./WordMark";
 
 const links = [
   { label: "Dashboard", to: "/dashboard" },
@@ -27,8 +28,7 @@ export default function DashboardNav({ user }: { user: User }) {
   return (
     <header className="mb-6 flex shrink-0 flex-wrap items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
       <Link to="/dashboard" className="flex items-center gap-3">
-        <Logo className="size-12" />
-        <span className="text-2xl font-bold text-primary">Atlas</span>
+        <Wordmark className="h-[2em]" />
       </Link>
 
       <nav className={cn(glass, "order-last flex w-full rounded-full p-1 lg:order-none lg:w-auto")}>

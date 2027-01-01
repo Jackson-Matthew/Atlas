@@ -8,6 +8,7 @@ import { RopeClimber, TennisPlayer } from "@/components/SportIcons";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import BackgroundVideos from "@/components/BackgroundVideos";
+import Wordmark from "@/components/WordMark";
 
 const photos = [
   { image: "/images/run.jpg", label: "Run", left: 1, top: 2, width: 41, rotate: -6 },
@@ -58,7 +59,7 @@ export default function LandingPage() {
             <div className="relative flex w-full max-w-md flex-col justify-center gap-10 rounded-3xl border border-white/60 bg-white/70 px-8 py-12 text-center text-foreground shadow-2xl backdrop-blur-md lg:min-h-[68%]">
               <div>
                 <h1 className="text-4xl font-bold">
-                  Welcome to <span className="text-primary">Atlas</span>!
+                  Welcome to <Wordmark className="h-[0.9em] align-baseline translate-y-[0.1em]" />
                 </h1>
                 <p className="mt-3 text-lg font-medium">
                   Atlas is an outdoor and fitness app that lets you track activities, share routes and connect with other adventurers.

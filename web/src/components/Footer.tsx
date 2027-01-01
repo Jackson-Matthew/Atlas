@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { FaInstagram, FaYoutube } from "react-icons/fa6";
-import Logo from "@/components/Logo";
+
+import Wordmark from "@/components/WordMark";
 
 const columns = [
   {
@@ -38,7 +39,9 @@ export default function Footer() {
     <footer className="bg-primary text-primary-foreground">
       <div className="grid grid-cols-2 gap-10 px-6 py-14 md:grid-cols-4 md:px-12">
         <div className="col-span-2 md:col-span-1">
-          <Logo className="size-14" />
+          <div className="flex items-center gap-3">
+            <Wordmark className="h-8 brightness-0 invert" />
+          </div>
           <div className="mt-6 flex gap-5">
             {socials.map(({ label, href, Icon }) => (
               <a

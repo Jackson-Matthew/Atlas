@@ -3,11 +3,11 @@ import type { FormEvent } from "react";
 import { FaApple, FaGoogle } from "react-icons/fa6";
 import { FiEye, FiEyeOff } from "react-icons/fi";
 import { Link, useNavigate } from "react-router";
-import Logo from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { api, type User } from "@/lib/api";
+import Wordmark from "@/components/WordMark";
 
 const slides = [
   { image: "/images/kitesurf.jpg", label: "Kite Surf" },
@@ -118,9 +118,8 @@ export default function SignupPage() {
             >
               ← Back to home
             </Link>
-            <Link to="/" className="flex items-center gap-2 rounded-xl bg-primary px-3 py-1.5 text-primary-foreground">
-              <Logo className="size-6" />
-              <span className="text-sm font-bold">Atlas</span>
+            <Link to="/" className="flex items-center gap-2">
+              <Wordmark className="h-8" />
             </Link>
           </div>
 
